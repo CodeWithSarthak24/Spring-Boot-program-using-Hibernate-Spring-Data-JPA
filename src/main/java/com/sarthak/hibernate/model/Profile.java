@@ -1,5 +1,8 @@
 package com.sarthak.hibernate.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -35,8 +38,9 @@ public class Profile {
 	@Column(name ="user_bio", length = 100, nullable = false)
 	private String bio;
 
-	@OneToOne(optional = false)
-	@JoinColumn(name = "user_id", nullable = false)
+	@OneToOne(cascade = CascadeType.ALL, optional = false)
+	@JoinColumn(name = "user_id", nullable = false, unique = true)
+	@JsonBackReference
 	private User userId;
 
 	public Profile(String bio, User userId) {
